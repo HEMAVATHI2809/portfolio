@@ -1,7 +1,6 @@
 import type { Project } from '../data/projects'
 
 export function ProjectCard({ project }: { project: Project }) {
-  const demoLink = project.demoUrl && !project.demoUrl.includes('example') ? project.demoUrl : project.githubUrl
 
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white/75 shadow-xl shadow-slate-200/40 backdrop-blur-xl transition-all duration-350 ease-out hover:-translate-y-2 hover:scale-[1.02] hover:border-cyan-300/50 hover:shadow-2xl hover:shadow-cyan-500/15 dark:border-white/10 dark:bg-slate-900/60 dark:shadow-slate-950/40 dark:hover:border-cyan-400/40 dark:hover:shadow-cyan-500/10">
@@ -36,7 +35,6 @@ export function ProjectCard({ project }: { project: Project }) {
           </div>
 
           <div className="mt-6 flex flex-wrap gap-3 pt-2">
-  
             <a
               href={project.githubUrl}
               target="_blank"
