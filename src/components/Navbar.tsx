@@ -1,4 +1,5 @@
 import type React from 'react'
+import { useEffect, useState } from 'react'
 import { ThemeToggle } from './ThemeToggle'
 
 const navItems = [
@@ -17,8 +18,27 @@ function scrollToHash(href: string) {
 }
 
 export function Navbar() {
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 10)
+    }
+
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll)
+    }
+  }, [])
+
   return (
-    <header className="sticky top-0 z-20 border-b border-white/10 bg-white/40 backdrop-blur-xl dark:bg-slate-950/40">
+    <header
+      className={`sticky top-0 z-20 border-b border-white/10 backdrop-blur-xl transition-colors duration-350 ${
+        scrolled ? 'bg-white/80 shadow-[0_10px_30px_rgba(15,23,42,0.22)] dark:bg-slate-950/80' : 'bg-white/40 dark:bg-slate-950/40'
+      }`}
+    >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
         <a
           href="#home"
@@ -26,7 +46,7 @@ export function Navbar() {
             e.preventDefault()
             scrollToHash('#home')
           }}
-          className="group inline-flex items-center gap-2 font-semibold tracking-tight"
+          className="group inline-flex items-center gap-2 font-heading text-lg font-semibold tracking-tight"
         >
           <span className="relative">
             Hemavathi
@@ -45,7 +65,7 @@ export function Navbar() {
                 e.preventDefault()
                 scrollToHash(item.href)
               }}
-              className="text-sm text-slate-700 transition-colors hover:text-cyan-500 dark:text-slate-300 dark:hover:text-cyan-300"
+              className="nav-link"
             >
               {item.label}
             </a>

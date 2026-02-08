@@ -93,7 +93,7 @@ export function StarFallBackground() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 opacity-60"
+      className="pointer-events-none fixed inset-0 z-0 opacity-50 transition-opacity duration-500 motion-reduce:opacity-15"
     />
   )
 }

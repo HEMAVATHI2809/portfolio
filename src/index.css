@@ -2,23 +2,52 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Smooth scrolling */
-html {
-  scroll-behavior: smooth;
+@layer base {
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Make layout predictable */
+  body {
+    @apply min-h-screen bg-slate-50 font-sans text-slate-950 antialiased;
+    @apply transition-colors duration-300;
+  }
+
+  .dark body {
+    @apply bg-slate-950 text-slate-100;
+  }
+
+  /* Optional: nicer text selection */
+  ::selection {
+    @apply bg-cyan-400/30;
+  }
 }
 
-/* Make layout predictable */
-body {
-  @apply min-h-screen bg-slate-50 text-slate-950 antialiased;
-  @apply transition-colors duration-300;
+@layer components {
+  .nav-link {
+    @apply relative text-sm text-slate-700 transition-colors hover:text-cyan-500 dark:text-slate-300 dark:hover:text-cyan-300;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -0.35rem;
+    width: 0;
+    height: 2px;
+    border-radius: 9999px;
+    background-image: linear-gradient(to right, #22d3ee, #38bdf8, #6366f1);
+    transition: width 350ms ease-out;
+  }
+
+  .nav-link:hover::after {
+    width: 100%;
+  }
 }
 
-.dark body {
-  @apply bg-slate-950 text-slate-100;
-}
-
-/* Optional: nicer text selection */
-::selection {
-  @apply bg-cyan-400/30;
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
 }
 

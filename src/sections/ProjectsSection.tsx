@@ -1,5 +1,6 @@
 import { Section } from '../components/Section'
 import { ProjectCard } from '../components/ProjectCard'
+import { Reveal } from '../components/Reveal'
 import { projects } from '../data/projects'
 
 export function ProjectsSection() {
@@ -9,9 +10,11 @@ export function ProjectsSection() {
       title="Projects"
       subtitle=""
     >
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {projects.map((p) => (
-          <ProjectCard key={p.title} project={p} />
+      <div className="grid auto-rows-fr grid-cols-1 gap-8 sm:grid-cols-2">
+        {projects.map((p, index) => (
+          <Reveal key={p.title} delay={80 * index}>
+            <ProjectCard project={p} />
+          </Reveal>
         ))}
       </div>
     </Section>

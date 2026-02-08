@@ -1,5 +1,6 @@
 import { Section } from '../components/Section'
 import { SkillCard } from '../components/SkillCard'
+import { Reveal } from '../components/Reveal'
 import { skillCategories } from '../data/skills'
 
 export function SkillsSection() {
@@ -16,8 +17,10 @@ export function SkillsSection() {
               {cat.title}
             </h3>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {cat.skills.map((s) => (
-                <SkillCard key={s.name} icon={s.icon} name={s.name} />
+              {cat.skills.map((s, index) => (
+                <Reveal key={s.name} delay={60 * index}>
+                  <SkillCard icon={s.icon} name={s.name} />
+                </Reveal>
               ))}
             </div>
           </div>
